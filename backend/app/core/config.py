@@ -36,6 +36,7 @@ class Settings(BaseSettings):
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     sparse_model: str = "Qdrant/bm25"
     reranker_model: str = "ms-marco-MiniLM-L-12-v2"
+    use_reranker: bool = True
 
     # Database
     database_url: str = f"sqlite+aiosqlite:///{(BACKEND_DIR / 'local_data' / 'ca_chatbot.db').as_posix()}"

@@ -6,6 +6,7 @@ from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
+from app.core.config import settings
 from app.core.llm import llm_client
 from app.ingestion.vector_store import vector_store
 from app.models.schemas import Citation, ToolCallResult
@@ -155,7 +156,7 @@ async def _retrieve_node(state: AgentState) -> dict[str, Any]:
         top_k=state["top_k"],
         tax_year=state["tax_year"],
         act_filter=state["act_filter"],
-        use_reranker=True,
+        use_reranker=settings.use_reranker,
     )
     citations = [
         Citation(
